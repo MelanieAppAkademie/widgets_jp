@@ -1,5 +1,5 @@
-import 'dart:math' as math;
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 class BoxWidget extends StatelessWidget {
@@ -7,68 +7,80 @@ class BoxWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // make the box responsive so it stays centered on narrow screens
-    final screenWidth = MediaQuery.of(context).size.width;
-    final boxWidth = math.min(600.0, screenWidth * 0.9);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        PerspectiveBox(),
+        Padding(
+          padding: EdgeInsetsGeometry.all(20),
+          child: Column(
+            children: [
+              Text(
+                "Text 1",
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              ),
+              Text(
+                "Text 1",
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              ),
+              Text(
+                "Text 1",
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              ),
+            ],
+          ),
+        ),
+        Align(
+          alignment: Alignment(1, 1),
+          child: Image.asset("assets/images/Burger_3D.png", height: 200),
+        ),
+      ],
+    );
+  }
+}
 
-    return IntrinsicHeight(
+class PerspectiveBox extends StatelessWidget {
+  const PerspectiveBox({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Transform(
+      alignment: Alignment.center,
+      transform: Matrix4.identity()
+        ..setEntry(3, 2, 0.001)
+        ..rotateX(0)
+        ..rotateY(-0.45),
       child: Stack(
-        clipBehavior: Clip.none,
         children: [
-          Transform(
-            alignment: Alignment.center,
-            transform: Matrix4.identity()
-              ..setEntry(3, 2, 0.001) // Perspective
-              ..rotateX(0) // Small rotation on the X-axis (up/down)
-              ..rotateY(-0.35), // slightly less Y rotation to reduce left shift
-            child: Stack(
-              clipBehavior: Clip.none, // allow shadows to overflow
-              children: [
-                Center(
+          Center(
+            child: Container(
+              width: 400,
+              height: 200,
+              decoration: BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black38,
+                    spreadRadius: 0,
+                    blurRadius: 20,
+                    offset: Offset(5, 5),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                   child: Container(
-                    width: boxWidth,
-                    height: 180,
+                    height: 200,
+                    width: 400,
                     decoration: BoxDecoration(
-                      // shadow lives on the outer container so it won't be clipped
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withAlpha(80),
-                          spreadRadius: 0,
-                          blurRadius: 20,
-                          offset: Offset(5, 5),
-                        ),
-                      ],
-                      borderRadius: BorderRadius.circular(15.0),
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(15.0),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-                        child: Container(
-                          color: Color(0xFF3C3334).withAlpha(150),
-                        ),
-                      ),
+                      border: BoxBorder.all(color: Color(0xFFFFFFFF)),
+                      color: Color(0xFF3C3334).withAlpha(100),
+                      borderRadius: BorderRadius.circular(15),
                     ),
                   ),
                 ),
-              ],
+              ),
             ),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 34, vertical: 20),
-            child: Column(
-              children: [
-                Text("A Test Text", style: TextStyle(color: Colors.white)),
-                Text("A Test Text", style: TextStyle()),
-                Text("A Test Text", style: TextStyle()),
-              ],
-            ),
-          ),
-          // render the burger after the frosted panel so it appears on top
-          Align(
-            alignment: Alignment(0.9, 0.1), // slightly above center
-            child: Image.asset("assets/images/Burger_3D.png", height: 190),
           ),
         ],
       ),

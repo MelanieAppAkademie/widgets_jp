@@ -17,7 +17,11 @@ class SnackScreen extends StatelessWidget {
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.start,
-            children: [Align(alignment: Alignment(0.5, 0), child: BoxWidget())],
+
+            children: [
+              SizedBox(height: 200),
+              Align(alignment: Alignment(0.5, 0), child: BoxWidget()),
+            ],
           ),
         ],
       ),
